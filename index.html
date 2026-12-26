@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Monet AutoJob - High State Roleplay. Download, tutorial dan informasi penggunaan dari HiFin Mod.">
+<title>Monet AutoJob | HiFin Mod</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #080e1c;
+  --card: #111c30;
+  --blue: #258cff;
+  --cyan: #42d9ff;
+  --white: #f4f8ff;
+  --muted: #9aaac0;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(920px, 92%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8,14,28,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-tag {
+  font-size: 11px;
+  color: var(--cyan);
+  border: 1px solid rgba(66,217,255,.3);
+  padding: 5px 11px;
+  border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 55px 0 35px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--cyan);
+  background: rgba(37,140,255,.12);
+  border: 1px solid rgba(37,140,255,.25);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 49px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 540px;
+  margin: 15px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hero-image {
+  margin: 30px auto 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 55px rgba(0,110,255,.12);
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* CONTENT */
+
+.section-title {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 35px 0 15px;
+}
+
+.section-title small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.card {
+  background: linear-gradient(145deg,#14233b,#101a2b);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  transition: .25s ease;
+}
+
+.card:hover {
+  border-color: rgba(37,140,255,.5);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(37,140,255,.13);
+  font-size: 21px;
+}
+
+.card h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s;
+  border: none;
+}
+
+.btn:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(100deg,#1676ff,#25b9ff);
+  color: white;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn-green {
+  background: #168b60;
+  color: white;
+}
+
+/* INFO */
+
+.info-box {
+  background: rgba(37,140,255,.08);
+  border: 1px solid rgba(37,140,255,.2);
+  border-radius: 14px;
+  padding: 19px;
+  margin-top: 14px;
+}
+
+.info-box h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.info-box p {
+  color: #b8c8df;
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 45px;
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  text-align: center;
+}
+
+footer strong {
+  font-size: 18px;
+}
+
+footer p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(145deg,#172944,#0d1728);
+  border: 1px solid rgba(66,217,255,.25);
+  border-radius: 20px;
+  padding: 28px 23px;
+  text-align: center;
+  transform: translateY(20px) scale(.96);
+  transition: .3s;
+  position: relative;
+}
+
+.modal-overlay.show .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 17px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  border-radius: 18px;
+  background: rgba(37,140,255,.15);
+  border: 1px solid rgba(37,140,255,.3);
+}
+
+.modal h2 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin-bottom: 11px;
+}
+
+.modal p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 21px;
+}
+
+.modal .btn {
+  margin-bottom: 10px;
+}
+
+.close-modal {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: white;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.free-link {
+  font-size: 11px;
+  color: #a9bbd3;
+  cursor: pointer;
+  display: inline-block;
+  padding: 7px;
+}
+
+@media(min-width:700px) {
+  .hero { padding-top: 75px; }
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .content-grid .card {
+    margin-bottom: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">HiFin<span>Mod.</span></div>
+    <div class="nav-tag">SCRIPT SHOWCASE</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">MONETLOADER • GTA SAMP</div>
+
+    <h1>MONET <span>AUTOJOB</span></h1>
+
+    <p>
+      Tingkatkan kenyamanan aktivitas pekerjaanmu
+      bersama AutoJob untuk High State Roleplay.
+      Praktis, simpel, dan mudah digunakan.
+    </p>
+
+    <div class="hero-image">
+      <img
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWqK1w6I2m0XN-aIdUk_WsAMKRBhUz6iyyfLgZu3FBA5YLw-2bIdO8xAW8eQKhVPtql61fbgowUV8FBS6_L2ncx9Ee5Z-zYVOXSXos5290SGCE59f5SiZasZVMJKRINjgsmhKEt4fzObjvg2wz5WIck0rXcyxxGmFZgFgHrxIAyDbvwq5RgrAO14jURSg/s1672/1000336855.png"
+        alt="Monet AutoJob High State Roleplay"
+        loading="eager">
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <h2 class="section-title">
+    Download & Resources
+    <small>Semua kebutuhan AutoJob tersedia di bawah ini.</small>
+  </h2>
+
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📥</div>
+        <div>
+          <h3>Download AutoJob</h3>
+          <p>Link download utama</p>
+        </div>
+      </div>
+      <a class="btn btn-primary"
+         href="https://move2link.co/4ef2159"
+         target="_blank" rel="noopener noreferrer">
+        DOWNLOAD SEKARANG ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📂</div>
+        <div>
+          <h3>File Library</h3>
+          <p>Alternatif apabila link utama bermasalah</p>
+        </div>
+      </div>
+      <a class="btn btn-secondary"
+         href="https://sfl.gl/TNlEVF"
+         target="_blank" rel="noopener noreferrer">
+        BUKA FILE LIBRARY ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎬</div>
+        <div>
+          <h3>Tutorial Penggunaan</h3>
+          <p>Panduan penggunaan Monet AutoJob</p>
+        </div>
+      </div>
+      <a class="btn btn-secondary"
+         href="https://youtube.com/shorts/nLwG6suc9bs?si=NvyJXTFwXejPGMd2"
+         target="_blank" rel="noopener noreferrer">
+        TONTON TUTORIAL ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔑</div>
+        <div>
+          <h3>Get Verification Key</h3>
+          <p>Dapatkan key melalui halaman verifikasi</p>
+        </div>
+      </div>
+      <a class="btn btn-green"
+         href="https://hifin-verification.web.app/getkey-monet"
+         target="_blank" rel="noopener noreferrer">
+        GET KEY ↗
+      </a>
+    </div>
+
+  </div>
+
+  <!-- INFORMATION -->
+  <h2 class="section-title">
+    Informasi Penggunaan
+    <small>Perhatikan informasi berikut sebelum menjalankan script.</small>
+  </h2>
+
+  <div class="info-box">
+    <h3>⚠️ Petunjuk Penting</h3>
+    <p>
+      Ambil job terlebih dahulu, kemudian mendekat ke
+      checkpoint. Setelah itu, aktifkan fitur
+      <strong>Mulai AutoJob</strong>.
+    </p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <strong>HiFin<span style="color:#258cff">Mod.</span></strong>
+    <p>Community Project • GTA SA-MP • MonetLoader</p>
+    <p>© 2026 HiFin Mod. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- POPUP -->
+<div class="modal-overlay" id="accessModal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle">
+
+  <div class="modal">
+
+    <button class="close-modal" id="closeModal"
+            aria-label="Tutup popup">×</button>
+
+    <div class="modal-icon">🔑</div>
+
+    <h2 id="modalTitle">
+      Ingin akses key lebih praktis?
+    </h2>
+
+    <p>
+      Males ngelewatin link get key?
+      Dapatkan akses key dengan cara berbayar
+      lewat tombol di bawah ini.
+    </p>
+
+    <a class="btn btn-primary"
+       href="https://wa.me/62895320993012?text=Halo%20HiFin%2C%20saya%20ingin%20menanyakan%20akses%20key%20berbayar%20untuk%20Monet%20AutoJob."
+       target="_blank" rel="noopener noreferrer">
+      KLIK DISINI ↗
+    </a>
+
+    <a class="free-link" href="#" id="continueFree">
+      Tidak, saya ingin menggunakan GET KEY gratis
+    </a>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  const modal = document.getElementById('accessModal');
+  const close = document.getElementById('closeModal');
+  const free = document.getElementById('continueFree');
+
+  function closePopup() {
+    modal.classList.remove('show');
+    sessionStorage.setItem('hifin_popup_closed', '1');
+  }
+
+  window.addEventListener('load', function() {
+    if (!sessionStorage.getItem('hifin_popup_closed')) {
+      setTimeout(function() {
+        modal.classList.add('show');
+      }, 650);
+    }
+  });
+
+  close.addEventListener('click', closePopup);
+
+  free.addEventListener('click', function(e) {
+    e.preventDefault();
+    closePopup();
+
+    document.getElementById('accessModal')
+      .classList.remove('show');
+
+    document.querySelector('.content-grid')
+      .scrollIntoView({behavior:'smooth'});
+  });
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closePopup();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePopup();
+  });
+})();
+</script>
+
+</body>
+</html>
