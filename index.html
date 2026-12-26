@@ -529,45 +529,52 @@ footer p {
   </div>
 </div>
 
+
 <script>
 (function() {
   const modal = document.getElementById('accessModal');
   const close = document.getElementById('closeModal');
   const free = document.getElementById('continueFree');
 
-  function closePopup() {
-    modal.classList.remove('show');
-    sessionStorage.setItem('hifin_popup_closed', '1');
+  function showPopup() {
+    modal.classList.add('show');
   }
 
+  function closePopup() {
+    modal.classList.remove('show');
+  }
+
+  // Selalu tampilkan popup setiap halaman dimuat ulang
   window.addEventListener('load', function() {
-    if (!sessionStorage.getItem('hifin_popup_closed')) {
-      setTimeout(function() {
-        modal.classList.add('show');
-      }, 650);
-    }
+    setTimeout(showPopup, 650);
   });
 
+  // Tombol X
   close.addEventListener('click', closePopup);
 
+  // Lanjut menggunakan GET KEY gratis
   free.addEventListener('click', function(e) {
     e.preventDefault();
     closePopup();
 
-    document.getElementById('accessModal')
-      .classList.remove('show');
-
     document.querySelector('.content-grid')
-      .scrollIntoView({behavior:'smooth'});
+      .scrollIntoView({ behavior: 'smooth' });
   });
 
+  // Klik area luar popup
   modal.addEventListener('click', function(e) {
-    if (e.target === modal) closePopup();
+    if (e.target === modal) {
+      closePopup();
+    }
   });
 
+  // Tombol Escape
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closePopup();
+    if (e.key === 'Escape') {
+      closePopup();
+    }
   });
+
 })();
 </script>
 
